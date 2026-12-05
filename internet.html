@@ -38,17 +38,17 @@ footer{text-align:center;padding:24px;background:#071b38;color:#dbe7f5;margin-to
 <footer>© 2026 Deepika Traders · Connect. Secure. Solve. · 9457646917</footer>
 <script>
 const providers=[
-{name:"IPTV",icon:"📺",desc:"Deepika Traders द्वारा तैयार किए गए अपने IPTV packages और pricing",source:"Deepika Traders Custom Plans",plans:[]},
+{name:"IPTV",icon:"📺",desc:"Deepika Traders का complete IPTV monthly package",source:"Deepika Traders Custom Plan",details:["Monthly package: ₹180","Non-Smart / old TV के लिए Android TV Box अलग से खरीदना होगा"],plans:[]},
 {name:"JioFiber",icon:"🌐",desc:"Jio द्वारा जारी official JioFiber plans और tariff",source:"Jio Company Plans",plans:[]},
 {name:"Jio AirFiber",icon:"📡",desc:"Jio द्वारा जारी official AirFiber plans और tariff",source:"Jio Company Plans",plans:[]},
 {name:"BSNL Broadband",icon:"🔌",desc:"BSNL द्वारा जारी official broadband plans और tariff",source:"BSNL Company Plans",plans:[]},
-{name:"Airtel Broadband",icon:"🚀",desc:"Deepika Traders द्वारा तैयार किए गए Airtel connection packages और pricing",source:"Deepika Traders Custom Plans",plans:[]}
+{name:"Airtel Broadband",icon:"🚀",desc:"Deepika Traders द्वारा ग्राहक की जरूरत के अनुसार connection package",source:"Customer Requirement Based Plans",details:["Minimum speed: 10 Mbps","Higher speed plans customer requirement के अनुसार"],plans:[]}
 ];
 const root=document.getElementById("providers");
 providers.forEach(p=>{
  const card=document.createElement("article");card.className="card";
  const plans=p.plans.length?p.plans.map(x=>'<div class="plan"><strong>'+x.name+'</strong><span>'+x.speed+' · '+x.price+' · '+x.validity+'</span></div>').join(""):'<div class="plan empty">Plans will be added soon. Contact us for current offers.</div>';
- card.innerHTML='<div class="icon">'+p.icon+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="plans"><div class="plan"><strong>'+p.source+'</strong></div>'+plans+'</div><a class="ask" target="_blank" rel="noopener" href="https://wa.me/919457646917?text='+encodeURIComponent('Hello Deepika Traders, I want details about '+p.name+' new connection and plans.')+'">Enquire for New Connection</a>';
+ const details=(p.details||[]).map(x=>'<div class="plan">'+x+'</div>').join("");\n card.innerHTML='<div class="icon">'+p.icon+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="plans"><div class="plan"><strong>'+p.source+'</strong></div>'+details+plans+'</div><a class="ask" target="_blank" rel="noopener" href="https://wa.me/919457646917?text='+encodeURIComponent('Hello Deepika Traders, I want details about '+p.name+' new connection and plans.')+'">Enquire for New Connection</a>';
  root.appendChild(card);
 });
 </script>

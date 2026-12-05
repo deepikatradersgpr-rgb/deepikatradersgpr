@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://deepikatradersgpr-rgb.github.io/sitemap.xml
+Sitemap: https://deepikatradersgpr-rgb.github.io/deepikatradersgpr/sitemap.xml

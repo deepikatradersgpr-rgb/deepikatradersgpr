@@ -31,24 +31,24 @@ footer{text-align:center;padding:24px;background:#071b38;color:#dbe7f5;margin-to
 <header><div class="nav"><a class="brand" href="index.html">Deepika Traders</a><nav><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="internet.html">Internet Plans</a><a href="social.html">Follow Us</a></nav></div></header>
 <section class="hero"><h1>Internet Services & Connection Plans</h1><p>Explore broadband, fiber, air fiber and IPTV connection options. Contact Deepika Traders for availability and a new connection.</p></section>
 <main class="wrap">
-<div class="intro"><h2>Choose Your Service</h2><p>Plan details and prices will be published here as they are added.</p></div>
+<div class="intro"><h2>Choose Your Service</h2><p>JioFiber, Jio AirFiber और BSNL के लिए कंपनी के official plans दिखेंगे। Airtel Broadband और IPTV के लिए Deepika Traders के अपने packages और rates दिखेंगे।</p></div>
 <div class="grid" id="providers"></div>
-<div class="note"><strong>Plan information:</strong> Prices, speed, validity, installation charges and availability will be shown only after they are confirmed. Contact us for service availability at your location.</div>
+<div class="note"><strong>Plan information:</strong> Company plans में संबंधित provider के published tariffs दिखेंगे। Airtel और IPTV के custom packages Deepika Traders द्वारा तय किए जाएंगे। Availability और installation details के लिए संपर्क करें।</div>
 </main>
 <footer>© 2026 Deepika Traders · Connect. Secure. Solve. · 9457646917</footer>
 <script>
 const providers=[
-{name:"IPTV",icon:"📺",desc:"IPTV service and compatible connection options",plans:[]},
-{name:"JioFiber",icon:"🌐",desc:"JioFiber broadband connection plans",plans:[]},
-{name:"Jio AirFiber",icon:"📡",desc:"Wireless home internet connection plans",plans:[]},
-{name:"BSNL Broadband",icon:"🔌",desc:"BSNL broadband connection plans",plans:[]},
-{name:"Airtel Broadband",icon:"🚀",desc:"Airtel broadband connection plans",plans:[]}
+{name:"IPTV",icon:"📺",desc:"Deepika Traders द्वारा तैयार किए गए अपने IPTV packages और pricing",source:"Deepika Traders Custom Plans",plans:[]},
+{name:"JioFiber",icon:"🌐",desc:"Jio द्वारा जारी official JioFiber plans और tariff",source:"Jio Company Plans",plans:[]},
+{name:"Jio AirFiber",icon:"📡",desc:"Jio द्वारा जारी official AirFiber plans और tariff",source:"Jio Company Plans",plans:[]},
+{name:"BSNL Broadband",icon:"🔌",desc:"BSNL द्वारा जारी official broadband plans और tariff",source:"BSNL Company Plans",plans:[]},
+{name:"Airtel Broadband",icon:"🚀",desc:"Deepika Traders द्वारा तैयार किए गए Airtel connection packages और pricing",source:"Deepika Traders Custom Plans",plans:[]}
 ];
 const root=document.getElementById("providers");
 providers.forEach(p=>{
  const card=document.createElement("article");card.className="card";
  const plans=p.plans.length?p.plans.map(x=>'<div class="plan"><strong>'+x.name+'</strong><span>'+x.speed+' · '+x.price+' · '+x.validity+'</span></div>').join(""):'<div class="plan empty">Plans will be added soon. Contact us for current offers.</div>';
- card.innerHTML='<div class="icon">'+p.icon+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="plans">'+plans+'</div><a class="ask" target="_blank" rel="noopener" href="https://wa.me/919457646917?text='+encodeURIComponent('Hello Deepika Traders, I want details about '+p.name+' new connection and plans.')+'">Enquire for New Connection</a>';
+ card.innerHTML='<div class="icon">'+p.icon+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="plans"><div class="plan"><strong>'+p.source+'</strong></div>'+plans+'</div><a class="ask" target="_blank" rel="noopener" href="https://wa.me/919457646917?text='+encodeURIComponent('Hello Deepika Traders, I want details about '+p.name+' new connection and plans.')+'">Enquire for New Connection</a>';
  root.appendChild(card);
 });
 </script>

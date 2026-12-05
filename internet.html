@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Internet and broadband connection plans from Deepika Traders, Gopeshwar.">
+<title>Internet Services & Plans | Deepika Traders</title>
+<style>
+:root{--blue:#082b5c;--blue2:#1458a0;--gold:#d88918;--light:#f5f8fc;--text:#17243a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.55}
+header{background:#fff;box-shadow:0 3px 18px #0b2a5014;position:sticky;top:0;z-index:5}
+.nav{max-width:1100px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;color:var(--blue);text-decoration:none}
+nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:var(--text);text-decoration:none;font-weight:700;font-size:14px}
+.hero{background:linear-gradient(120deg,#071b38,#1458a0);color:white;padding:64px 20px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,46px);margin-bottom:12px}.hero p{max-width:680px;margin:auto;color:#e1ebf8}
+.wrap{max-width:1100px;margin:38px auto;padding:0 20px}
+.intro{text-align:center;margin-bottom:28px}.intro h2{color:var(--blue);font-size:28px}.intro p{color:#64748b;margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e4eaf2;border-radius:16px;padding:23px;box-shadow:0 8px 25px #102d5010;display:flex;flex-direction:column;min-height:220px}
+.icon{font-size:30px;margin-bottom:12px}.card h3{font-size:20px;color:var(--blue);margin-bottom:7px}.card p{color:#64748b;font-size:14px}
+.plans{margin-top:18px;display:grid;gap:10px}.plan{border:1px dashed #b8c7d9;border-radius:10px;padding:12px;background:#f9fbfe}.plan strong{display:block;color:var(--blue)}.empty{color:#718096;font-size:13px}
+.ask{display:inline-block;margin-top:auto;padding:11px 15px;border-radius:9px;background:var(--blue2);color:#fff;text-decoration:none;font-weight:700;text-align:center}
+.note{margin:26px 0;background:#fff8e9;border:1px solid #f3dfb8;border-radius:12px;padding:16px;color:#6c4b13;font-size:14px}
+footer{text-align:center;padding:24px;background:#071b38;color:#dbe7f5;margin-top:45px}
+@media(max-width:600px){.nav{justify-content:center}nav{justify-content:center;gap:12px}.hero{padding:48px 18px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="index.html">Deepika Traders</a><nav><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="internet.html">Internet Plans</a><a href="social.html">Follow Us</a></nav></div></header>
+<section class="hero"><h1>Internet Services & Connection Plans</h1><p>Explore broadband, fiber, air fiber and IPTV connection options. Contact Deepika Traders for availability and a new connection.</p></section>
+<main class="wrap">
+<div class="intro"><h2>Choose Your Service</h2><p>Plan details and prices will be published here as they are added.</p></div>
+<div class="grid" id="providers"></div>
+<div class="note"><strong>Plan information:</strong> Prices, speed, validity, installation charges and availability will be shown only after they are confirmed. Contact us for service availability at your location.</div>
+</main>
+<footer>© 2026 Deepika Traders · Connect. Secure. Solve. · 9457646917</footer>
+<script>
+const providers=[
+{name:"IPTV",icon:"📺",desc:"IPTV service and compatible connection options",plans:[]},
+{name:"JioFiber",icon:"🌐",desc:"JioFiber broadband connection plans",plans:[]},
+{name:"Jio AirFiber",icon:"📡",desc:"Wireless home internet connection plans",plans:[]},
+{name:"BSNL Broadband",icon:"🔌",desc:"BSNL broadband connection plans",plans:[]},
+{name:"Airtel Broadband",icon:"🚀",desc:"Airtel broadband connection plans",plans:[]}
+];
+const root=document.getElementById("providers");
+providers.forEach(p=>{
+ const card=document.createElement("article");card.className="card";
+ const plans=p.plans.length?p.plans.map(x=>'<div class="plan"><strong>'+x.name+'</strong><span>'+x.speed+' · '+x.price+' · '+x.validity+'</span></div>').join(""):'<div class="plan empty">Plans will be added soon. Contact us for current offers.</div>';
+ card.innerHTML='<div class="icon">'+p.icon+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="plans">'+plans+'</div><a class="ask" target="_blank" rel="noopener" href="https://wa.me/919457646917?text='+encodeURIComponent('Hello Deepika Traders, I want details about '+p.name+' new connection and plans.')+'">Enquire for New Connection</a>';
+ root.appendChild(card);
+});
+</script>
+</body>
+</html>

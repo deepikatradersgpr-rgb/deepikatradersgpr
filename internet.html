@@ -9,7 +9,7 @@
 <meta property="og:title" content="Internet Services & Plans | Deepika Traders Gopeshwar">
 <meta property="og:description" content="Internet connection options and IPTV packages in Gopeshwar, Chamoli. Contact Deepika Traders.">
 <meta property="og:url" content="https://deepikatradersgpr-rgb.github.io/deepikatradersgpr/internet.html">
-<meta name="description" content="Internet and broadband connection plans from Deepika Traders, Gopeshwar.">
+<meta name="theme-color" content="#082b5c">
 <title>Internet Services & Plans | Deepika Traders</title>
 <style>
 :root{--blue:#082b5c;--blue2:#1458a0;--gold:#d88918;--light:#f5f8fc;--text:#17243a}
@@ -53,10 +53,12 @@ const providers=[
 {name:"Airtel Broadband",icon:"🚀",desc:"Deepika Traders द्वारा ग्राहक की जरूरत के अनुसार connection package",source:"Customer Requirement Based Plans",details:["Minimum speed: 10 Mbps","Higher speed plans customer requirement के अनुसार"],plans:[]}
 ];
 const root=document.getElementById("providers");
+if(!root) throw new Error("Provider section not found");
 providers.forEach(p=>{
  const card=document.createElement("article");card.className="card";
- const plans=p.plans.length?p.plans.map(x=>'<div class="plan"><strong>'+x.name+'</strong><span>'+x.speed+' · '+x.price+' · '+x.validity+'</span></div>').join(""):'<div class="plan empty">Plans will be added soon. Contact us for current offers.</div>';
- const details=(p.details||[]).map(x=>'<div class="plan">'+x+'</div>').join("");\n card.innerHTML='<div class="icon">'+p.icon+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="plans"><div class="plan"><strong>'+p.source+'</strong></div>'+details+plans+'</div><a class="ask" target="_blank" rel="noopener" href="https://wa.me/919457646917?text='+encodeURIComponent('Hello Deepika Traders, I want details about '+p.name+' new connection and plans.')+'">Enquire for New Connection</a>';
+ const plans=p.plans.length?p.plans.map(x=>'<div class="plan"><strong>'+x.name+'</strong><span>'+x.speed+' · '+x.price+' · '+x.validity+'</span></div>').join(""):'<div class="plan empty">For current plans, availability and pricing, please contact us.</div>';
+ const details=(p.details||[]).map(x=>'<div class="plan">'+x+'</div>').join("");
+ card.innerHTML='<div class="icon">'+p.icon+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="plans"><div class="plan"><strong>'+p.source+'</strong></div>'+details+plans+'</div><a class="ask" target="_blank" rel="noopener" href="https://wa.me/919457646917?text='+encodeURIComponent('Hello Deepika Traders, I want details about '+p.name+' new connection and plans.')+'">Enquire for New Connection</a>';
  root.appendChild(card);
 });
 </script>

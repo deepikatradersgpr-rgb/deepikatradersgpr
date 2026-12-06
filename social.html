@@ -18,10 +18,10 @@ body{min-height:100vh;font-family:Arial,sans-serif;color:#17243a;background:radi
 .links{display:grid;gap:12px}.links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-radius:13px;text-decoration:none;color:#fff;font-weight:800;box-shadow:0 6px 16px #10213b14;transition:transform .2s,filter .2s}.links a:hover{transform:translateY(-3px);filter:brightness(1.06)}.links a span:last-child{font-size:12px;opacity:.8}.instagram{background:linear-gradient(110deg,#833ab4,#fd1d1d,#fcb045)}.youtube{background:#e62117}.whatsapp{background:#168b53}.channel{background:#075e35}
 .panel-foot{margin-top:20px;padding-top:17px;border-top:1px solid #e9eef5;color:#8290a3;font-size:12px;line-height:1.6}
 .bottom{max-width:1080px;margin:24px auto 0;padding:0 20px;color:#d6e4f5;text-align:center;font-size:13px}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:9999;width:142px;padding:10px;background:#fff;border:1px solid #dbe5f0;border-radius:16px;box-shadow:0 10px 30px #0005;text-align:center}\n.wa-float-link{display:flex;flex-direction:column;align-items:center;gap:8px;color:#075e35;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3}.wa-float img{display:block;width:100%;height:auto;max-width:122px;border-radius:6px}.wa-float-link:focus-visible{outline:3px solid #e0a02b;outline-offset:4px}\n@media(max-width:760px){.wa-float{right:10px;bottom:10px;width:112px;padding:7px;border-radius:12px}.wa-float img{max-width:98px}.wa-float-link{font-size:10px;gap:5px}}\n:focus-visible{outline:3px solid #e0a02b;outline-offset:3px}
+\n@media(max-width:760px){.wa-float{right:10px;bottom:10px;width:112px;padding:7px;border-radius:12px}.wa-float img{max-width:98px}.wa-float-link{font-size:10px;gap:5px}}\n:focus-visible{outline:3px solid #e0a02b;outline-offset:3px}
 @media(max-width:760px){.topbar{padding:12px 16px;gap:10px}.social-brand{font-size:16px}.social-brand img{width:42px;height:42px}.shell{grid-template-columns:1fr;margin-top:8px;gap:14px;padding:0 14px}.intro{text-align:center;padding:30px 12px 18px;align-items:center}.intro h1{font-size:40px}.intro p{font-size:14px}.trust{justify-content:center}.panel{padding:25px 19px}.bottom{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:9999;font-family:Arial,sans-serif}.wa-float summary{list-style:none;cursor:pointer;background:#087443;color:#fff;padding:12px 16px;border-radius:28px;font-size:13px;font-weight:800;box-shadow:0 8px 24px #0005}.wa-float summary::-webkit-details-marker{display:none}.wa-float-card{position:absolute;right:0;bottom:56px;width:180px;padding:12px;background:#fff;border:1px solid #dbe5f0;border-radius:15px;box-shadow:0 10px 30px #0005;text-align:center;color:#075e35}.wa-float-card strong{display:block;font-size:12px;line-height:1.4;margin-bottom:8px}.wa-float-card img{display:block;width:100%;height:auto;border-radius:6px}.wa-float-card a{display:block;margin-top:8px;color:#075e35;font-size:12px;font-weight:800}@media(max-width:760px){.wa-float{right:10px;bottom:10px}.wa-float-card{width:150px}}
+
 /* Compact hover WhatsApp QR */
 .wa-float{position:fixed;right:14px;bottom:14px;z-index:9999;width:auto;padding:0;border:0;background:transparent;box-shadow:none;font-family:Arial,sans-serif}
 .wa-trigger{border:0;border-radius:22px;padding:8px 12px;background:#12a879;color:#fff;font-size:11px;font-weight:800;letter-spacing:.2px;box-shadow:0 4px 14px #061a3440;cursor:pointer}
@@ -38,6 +38,18 @@ body{min-height:100vh;font-family:Arial,sans-serif;color:#17243a;background:radi
 .panel>p{color:#dceafb!important}
 .panel-foot{border-top:1px solid #ffffff30!important;color:#d5e5f7!important}
 @media(max-width:760px){.panel{padding:22px 12px!important}}
+
+/* Mobile usability safeguards */
+html{max-width:100%;overflow-x:hidden}
+body{max-width:100%;overflow-x:hidden}
+img{max-width:100%;height:auto}
+button,a{-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){
+  nav a{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+  .wa-float{z-index:9999}
+}
+
+@media(max-width:760px){.links a{padding:14px 13px;gap:8px}.links a span:first-child{min-width:0;overflow-wrap:anywhere;text-align:left}.links a span:last-child{flex-shrink:0}.topbar .backlink{font-size:12px;white-space:nowrap}}
 </style>
 </head>
 <body>

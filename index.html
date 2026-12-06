@@ -56,7 +56,7 @@
 :root{--blue:#082b5c;--blue2:#1458a0;--gold:#d88918;--light:#f5f8fc;--text:#17243a}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--light);line-height:1.6}
-header{position:sticky;top:0;z-index:20;background:#082b5cf5;box-shadow:0 3px 16px #0003}
+header{position:sticky;top:0;z-index:20;background:rgba(8,43,92,.96);box-shadow:0 3px 16px #0003;backdrop-filter:blur(12px)}
 .nav{max-width:1150px;margin:auto;padding:8px 20px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
 .brand img{width:58px;height:58px;object-fit:contain;border-radius:9px;background:#fff;border:2px solid var(--gold)}
@@ -105,6 +105,19 @@ footer{background:#061a34;color:#b8c5d6;text-align:center;padding:24px 15px;font
  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px}.nav{flex-wrap:wrap;justify-content:center}.brand{width:100%;justify-content:center}nav a{margin:0;font-size:13px}.grid,.about-in,.contact-grid,.gallery-grid{grid-template-columns:1fr}
  .hero{min-height:590px}.brand small{font-size:11px}.hero-content{padding:54px 20px}.hero p{font-size:16px}.btn{padding:12px 16px}
 }
+
+/* Premium finish and persistent WhatsApp Channel QR */
+:focus-visible{outline:3px solid #e5a12a;outline-offset:3px}
+.card{transition:transform .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px #10213b1c}
+.btn,.ask,.quick-links a,nav a{transition:transform .2s ease,background .2s ease,color .2s ease}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:9999;width:142px;padding:10px;background:rgba(255,255,255,.97);border:1px solid #d8e8dd;border-radius:16px;box-shadow:0 10px 34px #061a3440;text-align:center;backdrop-filter:blur(10px)}
+.wa-float-link{display:flex;flex-direction:column;align-items:center;gap:6px;color:#123b2a;text-decoration:none}
+.wa-float-title{font-size:12px;font-weight:800;line-height:1.25}
+.wa-float img{display:block;width:112px;height:112px;object-fit:contain;background:#fff;border-radius:8px}
+.wa-float-cta{display:block;width:100%;padding:6px 5px;border-radius:8px;background:#128c52;color:#fff;font-size:11px;font-weight:800}
+@media(max-width:600px){.wa-float{right:10px;bottom:12px;width:112px;padding:7px;border-radius:13px}.wa-float img{width:88px;height:88px}.wa-float-title{font-size:10px}.wa-float-cta{font-size:10px;padding:5px 3px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -175,8 +188,7 @@ footer{background:#061a34;color:#b8c5d6;text-align:center;padding:24px 15px;font
 <div class="contact-box"><h3>Address</h3><p>Near Bank of Maharashtra, Vijay Complex,<br>Gopinath Mandir Marg, Gopeshwar,<br>District Chamoli, Uttarakhand – 246401</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Deepika+Traders+Gopeshwar+Chamoli+Uttarakhand" target="_blank" rel="noopener">Open Location in Google Maps →</a></div>
 </div></div></div>
 </main>
-<div style="text-align:center;padding:14px 12px;background:#e9f8ef"><a href="https://whatsapp.com/channel/0029Vb9HWJ25EjxzBG1ECX1d" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#075e35;font-weight:700;text-decoration:none;padding:10px 16px;border:1px solid #25a766;border-radius:8px">🟢 Follow us on WhatsApp Channel</a></div>
-<section aria-label="Deepika Traders WhatsApp Channel" style="max-width:520px;margin:28px auto;padding:22px 16px;text-align:center;background:#f7fff9;border:1px solid #ccebd8;border-radius:16px;color:#171717"><h2 style="margin:0 0 8px;font-size:22px">Join Our WhatsApp Channel</h2><p style="margin:0 0 14px;color:#555">Scan this QR code to view or follow Deepika Traders updates.</p><a href="https://whatsapp.com/channel/0029Vb9HWJ25EjxzBG1ECX1d" target="_blank" rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM0AAADNCAIAAACU3mM+AAAEHklEQVR42u3dy27bMBAF0KrI//9yuq4XAoh5cEyes23q2M4FOSOR1PP7+/sHiv31FSBnyBnIGXKGnIGcIWcgZ8gZcgZyhpyBnCFnyBnIGXKGnEGpn8h/fp6n512+b2L4eBsfP/z+r0svlfhtJL6NIX8F4xnmTeQM5Ixr+oDEOnFXbfv+Ed7fxscPJ1brkW9y5l/BeIZ5EzkDOePcPqCt8l26ARD5v5FXrvsIu+5SGM8wb4KcIWfoAwZbqqmXCuHEy/Qf7yqyHsl4BnKGnCFnoA+IVfpt9zCWuoQD2gLjGXKGnIGccU0fsKt6jaz8aSvtl766SFswpIcwniFnyBnIGef2Abs29w7pIXZV+l/xVzCeIWfIGcgZB/UBM9erRNb41x3UE2kavvGvYDxDzpAzkDNGexIvPQ8pdXcdxVN3Eb/t+QHOC8K8CXKGnKEPKC5m27bC1rUFiQuBIuV52zYF4xnmTZAz5IxzZD5PeOlozLbive6GR6Rar7vxULenwXiGeRPkDDlDH7AuUsvvWoC01MosVeuJHUakszGeYd4EOUPO0AdkV81DLkzXNRyJq4YSTwat+wiRdsR4hnkTOQM5Y5anbWH+UjEbqeWXitmZB4UO2dOw9MrGM8ybyBnIGd8kc39ApGwccoxPZOVP4tXzxJslu24AGM8wbyJnIGec2we0bcEdcvW87aT+th0PiX9Q4xnmTeQM5Ixr+oBIeb7r4Jq2Rf2JH7+t76lrg4xnmDeRM5AzDuoD6srGyEbZyEvVFeAzN0IbzzBvgpwhZ1zq2bXWpW07a912gbqtv22PJm5b+GQ8w7yJnIGcMUvh/YDELiFxJUzd8aV1twcS33PbaabGM8ybyBnIGdf0AXWPu2pb1d72wIDE76rt0cTGM8ybIGfIGed42s78Waqa647xSVxNn/h7I91JXVvgfgDmTZAz5Ixj/dS9dN01/bal97vuQyR2CUtX/D0/APMmyBlyhj4gbMjJ9W0PAW7biPDefyx1J23HBxnPkDPkDOSMa/qApRJ7qbaNrBpK/L2RX9S2pmhIW2A8w7yJnIGcMUvfuaGZbzpv++6ui/iJnU1b4W9/AOZNkDPkjHNkPk+4TmQFzvsPJy6qqXtScWJXVFfpG88wbyJnIGdc0wfUVZGR8nzpTSYeHxR5qcTThIa0bsYz5Aw5Aznjmj4gUnK29RC7Du6PvHJi09D2EYxnmDeRM5Azbu0D2tRdTG97jnFdLV+3l8J4hnkTOQM5Qx8wSd2h/3Vl8q4zjhI/gvEM8yZyBnKGPqC4qIws26/bRhtpKdpOUTWeYd4EOUPOILsPaCs5E4/xqbuIv6taj3QYnieMeRPkDDnjFl/5/ACMZyBnyBlyBnKGnIGcIWfIGcgZcoacgZwhZyBnyBlyBnKGnMF//gFAEw2rEg8WRQAAAABJRU5ErkJggg==" alt="QR code to follow Deepika Traders WhatsApp Channel" width="220" height="220" style="display:block;width:220px;max-width:75%;height:auto;margin:0 auto 14px;background:#fff;padding:8px;border-radius:10px"></a><a href="https://whatsapp.com/channel/0029Vb9HWJ25EjxzBG1ECX1d" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#128c52;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:8px">🟢 Follow on WhatsApp</a></section>
+
 <footer>© 2026 Deepika Traders. All rights reserved. • Connect. Secure. Solve.</footer>
 <style>
 .sub-btn{display:inline-block;margin-top:12px;background:none;border:1px solid var(--blue2);color:var(--blue2);border-radius:8px;padding:7px 13px;font-weight:800;font-size:14px;cursor:pointer}
@@ -242,5 +254,6 @@ img.onerror=function(){ i++; if(i<list.length){ img.src=list[i]; } };
 img.src=list[0];
 })();
 </script>
- .</body>
+ .<aside class="wa-float" aria-label="Deepika Traders WhatsApp Channel"><a class="wa-float-link" href="https://whatsapp.com/channel/0029Vb9HWJ25EjxzBG1ECX1d" target="_blank" rel="noopener noreferrer"><span class="wa-float-title">Join our WhatsApp Channel</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM0AAADNCAIAAACU3mM+AAAEHklEQVR42u3dy27bMBAF0KrI//9yuq4XAoh5cEyes23q2M4FOSOR1PP7+/sHiv31FSBnyBnIGXKGnIGcIWcgZ8gZcgZyhpyBnCFnyBnIGXKGnEGpn8h/fp6n512+b2L4eBsfP/z+r0svlfhtJL6NIX8F4xnmTeQM5Ixr+oDEOnFXbfv+Ed7fxscPJ1brkW9y5l/BeIZ5EzkDOePcPqCt8l26ARD5v5FXrvsIu+5SGM8wb4KcIWfoAwZbqqmXCuHEy/Qf7yqyHsl4BnKGnCFnoA+IVfpt9zCWuoQD2gLjGXKGnIGccU0fsKt6jaz8aSvtl766SFswpIcwniFnyBnIGef2Abs29w7pIXZV+l/xVzCeIWfIGcgZB/UBM9erRNb41x3UE2kavvGvYDxDzpAzkDNGexIvPQ8pdXcdxVN3Eb/t+QHOC8K8CXKGnKEPKC5m27bC1rUFiQuBIuV52zYF4xnmTZAz5IxzZD5PeOlozLbive6GR6Rar7vxULenwXiGeRPkDDlDH7AuUsvvWoC01MosVeuJHUakszGeYd4EOUPO0AdkV81DLkzXNRyJq4YSTwat+wiRdsR4hnkTOQM5Y5anbWH+UjEbqeWXitmZB4UO2dOw9MrGM8ybyBnIGd8kc39ApGwccoxPZOVP4tXzxJslu24AGM8wbyJnIGec2we0bcEdcvW87aT+th0PiX9Q4xnmTeQM5Ixr+oBIeb7r4Jq2Rf2JH7+t76lrg4xnmDeRM5AzDuoD6srGyEbZyEvVFeAzN0IbzzBvgpwhZ1zq2bXWpW07a912gbqtv22PJm5b+GQ8w7yJnIGcMUvh/YDELiFxJUzd8aV1twcS33PbaabGM8ybyBnIGdf0AXWPu2pb1d72wIDE76rt0cTGM8ybIGfIGed42s78Waqa647xSVxNn/h7I91JXVvgfgDmTZAz5Ixj/dS9dN01/bal97vuQyR2CUtX/D0/APMmyBlyhj4gbMjJ9W0PAW7biPDefyx1J23HBxnPkDPkDOSMa/qApRJ7qbaNrBpK/L2RX9S2pmhIW2A8w7yJnIGcMUvfuaGZbzpv++6ui/iJnU1b4W9/AOZNkDPkjHNkPk+4TmQFzvsPJy6qqXtScWJXVFfpG88wbyJnIGdc0wfUVZGR8nzpTSYeHxR5qcTThIa0bsYz5Aw5Aznjmj4gUnK29RC7Du6PvHJi09D2EYxnmDeRM5Azbu0D2tRdTG97jnFdLV+3l8J4hnkTOQM5Qx8wSd2h/3Vl8q4zjhI/gvEM8yZyBnKGPqC4qIws26/bRhtpKdpOUTWeYd4EOUPOILsPaCs5E4/xqbuIv6taj3QYnieMeRPkDDnjFl/5/ACMZyBnyBlyBnKGnIGcIWfIGcgZcoacgZwhZyBnyBlyBnKGnMF//gFAEw2rEg8WRQAAAABJRU5ErkJggg==" alt="Scan to follow Deepika Traders WhatsApp Channel QR code"><span class="wa-float-cta">Scan or tap to follow</span></a></aside>
+</body>
 </html>

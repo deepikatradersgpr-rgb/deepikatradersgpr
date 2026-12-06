@@ -165,6 +165,20 @@ button,a{-webkit-tap-highlight-color:transparent}
 .contact-actions .action-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .contact-actions a:hover .action-icon{background:#f3d47b;color:#082b5c;transform:scale(1.06)}
 @media(max-width:700px){.contact-actions .action-icon{width:38px;height:38px}.contact-actions .action-icon svg{width:21px;height:21px}}
+
+.service-photo-modal{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,13,31,.84);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.service-photo-modal.open{opacity:1;visibility:visible}
+.service-photo-dialog{position:relative;width:min(680px,100%);max-height:92vh;overflow:auto;padding:22px;border:1px solid #d2e1f1;border-radius:20px;background:linear-gradient(145deg,#f8fbff,#e7f0fb);box-shadow:0 24px 70px #0007;text-align:center}
+.sp-close{position:absolute;top:12px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:#0b376b;color:#fff;font-size:27px;cursor:pointer}
+.sp-title{margin:4px 42px 16px;color:#0b376b;font-size:22px}
+.sp-view{position:relative;display:flex;align-items:center;justify-content:center;min-height:180px}
+.sp-image{display:block;width:100%;height:min(54vh,390px);object-fit:cover;border-radius:13px;background:#dce8f5}
+.sp-prev,.sp-next{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #fff9;border-radius:50%;background:#082b5ce8;color:#fff;font-size:30px;cursor:pointer}
+.sp-prev{left:10px}.sp-next{right:10px}.sp-caption{margin:12px 0;color:#334b67;font-size:14px}
+.sp-dots{display:flex;justify-content:center;gap:8px;margin:12px}.sp-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#a8bdd5;cursor:pointer}.sp-dots button.active{background:#0b5ca8;transform:scale(1.25)}
+.sp-enquire{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;padding:11px 18px;border-radius:10px;background:#118b58;color:#fff;font-weight:800;text-decoration:none}
+body.photo-modal-open{overflow:hidden}
+@media(max-width:600px){.service-photo-modal{padding:10px}.service-photo-dialog{padding:18px 12px;border-radius:16px}.sp-title{font-size:18px}.sp-image{height:42vh}.sp-prev,.sp-next{width:36px;height:36px;font-size:25px}}
 </style>
 </head>
 <body>
@@ -248,38 +262,40 @@ button,a{-webkit-tap-highlight-color:transparent}
 </style>
 <script>
 (function(){
-var data=[
-[['printer'],['Printer sale','Service & repair','Cartridge refill','New cartridges','Printer parts','Passbook printer sale & service']],
-[['amc'],['Computer AMC','Printer AMC','Network & CCTV AMC','On-site support','Annual maintenance plans']],
-[['cctv'],['CCTV camera sale','New installation','Repair & service','DVR / NVR & storage','Mobile remote viewing','Spare parts']],
-[['network'],['WiFi & LAN setup','Router & switch sale','Cabling & installation','Office networking','Network troubleshooting']],
-[['hardware'],['Desktop & laptop sale','Repair & upgrade','RAM, SSD & hard disk','Monitors & UPS','Keyboard, mouse & accessories','Spare parts']],
-[['isp','jio','airtel','bsnl','internet','broadband'],['New connection','Jio','Airtel','BSNL','Recharge & support']],
-[['it service','it related','software'],['Software & OS installation','Antivirus setup','Data backup & recovery','Email & website support']]
-];
-document.querySelectorAll('.card').forEach(function(card){
- var h=card.querySelector('h3'); if(!h) return;
- var t=h.textContent.toLowerCase(), items=null;
- for(var i=0;i<data.length&&!items;i++){
-  if(data[i][0].some(function(k){return t.indexOf(k)>-1})) items=data[i][1];
- }
- if(!items) return;
- var body=card.querySelector('.card-body')||card;
- var btn=document.createElement('button');
- btn.className='sub-btn'; btn.type='button'; btn.textContent='View options ▾';
- var ul=document.createElement('ul'); ul.className='sub-list';
- items.forEach(function(x){
-  var li=document.createElement('li'), a=document.createElement('a');
-  a.href='https://wa.me/919457646917?text='+encodeURIComponent('Hello, I need: '+x);
-  a.target='_blank'; a.rel='noopener'; a.textContent=x;
-  li.appendChild(a); ul.appendChild(li);
- });
- btn.onclick=function(){
-  var o=ul.classList.toggle('open');
-  btn.textContent=o?'Hide options ▴':'View options ▾';
- };
- body.appendChild(btn); body.appendChild(ul);
-});
+var q='?auto=format&fit=crop&w=1200&q=82';
+var common=[
+['Technology infrastructure','https://images.unsplash.com/photo-1518709268805-4e9042af9f23'+q],
+['Computer workstation','https://images.unsplash.com/photo-1496181133206-80ce9b88a853'+q],
+['IT hardware','https://images.unsplash.com/photo-1518770660439-4636190af475'+q]];
+var galleries={
+printer:[['Printer service','https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae'+q],common[2],['Computer peripherals','https://images.unsplash.com/photo-1593642632559-0c6d3fc3f3c0'+q]],
+amc:[['IT support','https://images.unsplash.com/photo-1556761175-b413da4baf72'+q],['Computer hardware','https://images.unsplash.com/photo-1593642632559-0c6d3fc3f3c0'+q],common[0]],
+cctv:[['CCTV security camera','https://images.unsplash.com/photo-1557597774-9d273605dfa9'+q],common[0],common[2]],
+network:[['Network server','https://images.unsplash.com/photo-1558494949-ef010cbdcc31'+q],['Router and network equipment','https://images.unsplash.com/photo-1544197150-b99a580bb7a8'+q],common[0]],
+hardware:[['Desktop computer hardware','https://images.unsplash.com/photo-1587202372775-e229f172b9d7'+q],['Computer components','https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea'+q],common[1]],
+isp:[['Internet connectivity','https://images.unsplash.com/photo-1544197150-b99a580bb7a8'+q],['Network infrastructure','https://images.unsplash.com/photo-1558494949-ef010cbdcc31'+q],common[0]],
+it:[common[2],common[1],['IT support team','https://images.unsplash.com/photo-1556761175-b413da4baf72'+q]]
+};
+var modal=document.createElement('div');modal.className='service-photo-modal';modal.setAttribute('aria-hidden','true');
+modal.innerHTML='<div class="service-photo-dialog" role="dialog" aria-modal="true" aria-label="Service photo slideshow"><button class="sp-close" type="button" aria-label="Close">×</button><h3 class="sp-title"></h3><div class="sp-view"><button class="sp-prev" type="button" aria-label="Previous photo">‹</button><img class="sp-image" alt=""><button class="sp-next" type="button" aria-label="Next photo">›</button></div><p class="sp-caption"></p><div class="sp-dots"></div><a class="sp-enquire" target="_blank" rel="noopener">Enquire on WhatsApp ↗</a></div>';
+document.body.appendChild(modal);
+var current=[],index=0,photo=modal.querySelector('.sp-image'),title=modal.querySelector('.sp-title'),caption=modal.querySelector('.sp-caption'),dots=modal.querySelector('.sp-dots'),enquire=modal.querySelector('.sp-enquire');
+function draw(){var item=current[index];photo.src=item[1];photo.alt=item[0];caption.textContent=item[0]+' • '+(index+1)+' / '+current.length;dots.innerHTML='';current.forEach(function(_,n){var d=document.createElement('button');d.type='button';d.className=n===index?'active':'';d.setAttribute('aria-label','Show photo '+(n+1));d.onclick=function(){index=n;draw()};dots.appendChild(d)})}
+function openGallery(key,label){current=galleries[key]||galleries.it;index=0;title.textContent=label;enquire.href='https://wa.me/919457646917?text='+encodeURIComponent('Hello, I need information about: '+label);draw();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('photo-modal-open')}
+function closeGallery(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('photo-modal-open')}
+modal.querySelector('.sp-close').onclick=closeGallery;modal.querySelector('.sp-prev').onclick=function(){index=(index+current.length-1)%current.length;draw()};modal.querySelector('.sp-next').onclick=function(){index=(index+1)%current.length;draw()};modal.addEventListener('click',function(e){if(e.target===modal)closeGallery()});
+document.addEventListener('keydown',function(e){if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeGallery();if(e.key==='ArrowRight'){index=(index+1)%current.length;draw()}if(e.key==='ArrowLeft'){index=(index+current.length-1)%current.length;draw()}});
+document.querySelectorAll('.card').forEach(function(card){var h=card.querySelector('h3');if(!h)return;var t=h.textContent.toLowerCase(),items=null,key='it';
+if(t.indexOf('printer')>-1){items=['Printer sale','Service & repair','Cartridge refill','New cartridges','Printer parts','Passbook printer sale & service'];key='printer'}
+else if(t.indexOf('amc')>-1){items=['Computer AMC','Printer AMC','Network & CCTV AMC','On-site support','Annual maintenance plans'];key='amc'}
+else if(t.indexOf('cctv')>-1){items=['CCTV camera sale','New installation','Repair & service','DVR / NVR & storage','Mobile remote viewing','Spare parts'];key='cctv'}
+else if(t.indexOf('network')>-1){items=['WiFi & LAN setup','Router & switch sale','Cabling & installation','Office networking','Network troubleshooting'];key='network'}
+else if(t.indexOf('hardware')>-1){items=['Desktop & laptop sale','Repair & upgrade','RAM, SSD & hard disk','Monitors & UPS','Keyboard, mouse & accessories','Spare parts'];key='hardware'}
+else if(/isp|internet/.test(t)){items=['New connection','Jio','Airtel','BSNL','Recharge & support'];key='isp'}
+else if(/it related|software/.test(t)){items=['Software & OS installation','Antivirus setup','Data backup & recovery','Email & website support'];key='it'}
+if(!items)return;var body=card.querySelector('.card-body')||card,btn=document.createElement('button');btn.className='sub-btn';btn.type='button';btn.textContent='View options ▾';var ul=document.createElement('ul');ul.className='sub-list';
+items.forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href='#service-photos';a.textContent=x+' · View photos';a.onclick=function(e){e.preventDefault();openGallery(key,x)};li.appendChild(a);ul.appendChild(li)});
+btn.onclick=function(){var o=ul.classList.toggle('open');btn.textContent=o?'Hide options ▴':'View options ▾'};body.appendChild(btn);body.appendChild(ul)});
 })();
 </script>
 <script>
